@@ -1,0 +1,392 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:ObjectTracker.UI.ViewModels"
+        xmlns:model="using:ObjectTracker.UI.Models"
+        mc:Ignorable="d"
+        x:Class="ObjectTracker.UI.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1680"
+        Height="1020"
+        MinWidth="1360"
+        MinHeight="860"
+        Background="#070B14"
+        Title="DP Object Tracker Assistant">
+  <Design.DataContext>
+    <vm:MainWindowViewModel />
+  </Design.DataContext>
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+    <Border Background="#0C1220" CornerRadius="18" Padding="18" BorderBrush="#1D2B44" BorderThickness="1">
+      <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{Binding AppTitleText}" FontSize="30" FontWeight="Bold" Foreground="#F8FAFC" />
+          <TextBlock Text="{Binding AppSubtitleText}" Foreground="#9FB0C9" FontSize="14" TextWrapping="Wrap" MaxWidth="920" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Button Content="{Binding InitButtonText}" Command="{Binding InitCommand}" MinWidth="150" Height="42" />
+          <Button Content="{Binding StartButtonText}" Command="{Binding StartCommand}" MinWidth="150" Height="42" />
+          <Button Content="{Binding StopButtonText}" Command="{Binding StopCommand}" MinWidth="150" Height="42" />
+          <Button Content="{Binding RefreshArchiveButtonText}" Command="{Binding RefreshArchiveCommand}" MinWidth="144" Height="42" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Spacing="4" Margin="16,0,0,0" VerticalAlignment="Center">
+          <TextBlock Text="{Binding LanguageLabelText}" Foreground="#9FB0C9" FontSize="12" />
+          <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage}" Width="150" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="0,14,0,0" Background="#10192B" CornerRadius="12" Padding="14" BorderBrush="#20314D" BorderThickness="1">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{Binding StatusText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+            <TextBlock Text="{Binding SummaryText}" Foreground="#B8C7DD" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding ErrorText}" Foreground="#FCA5A5" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Margin="0,12,0,0" Background="#0C1220" CornerRadius="18" Padding="8" BorderBrush="#1D2B44" BorderThickness="1">
+      <TabControl>
+        <TabItem Header="{Binding AssistantTabText}">
+          <ScrollViewer Margin="8" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid ColumnDefinitions="2.2*,1.1*" ColumnSpacing="12" MinHeight="700">
+              <Border Background="#111B2F" CornerRadius="14" Padding="14" BorderBrush="#243654" BorderThickness="1">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding LivePreviewTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                    <TextBlock Text="{Binding LivePreviewHintText}" Foreground="#9FB0C9" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <Border Grid.Row="1" Background="#0B1222" CornerRadius="14" Padding="10" BorderBrush="#243654" BorderThickness="1" MinHeight="520">
+                    <Image Source="{Binding PreviewBitmap}" Stretch="Uniform" />
+                  </Border>
+                  <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Border Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                      <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding PassiveAiTitleText}" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                        <TextBlock Text="{Binding AiConfidenceLabelText}" Foreground="#9FB0C9" />
+                        <TextBlock Text="{Binding AiConfidenceText}" FontSize="24" FontWeight="Bold" Foreground="#F8FAFC" />
+                        <TextBlock Text="{Binding AiRecommendationText}" Foreground="#D7E3F3" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                      <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding LastSavedEventLabelText}" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                        <TextBlock Text="{Binding LastSavedEventText}" Foreground="#D7E3F3" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                      <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding SummaryLabelText}" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                        <TextBlock Text="{Binding SummaryText}" Foreground="#D7E3F3" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Border>
+                  </Grid>
+                </Grid>
+              </Border>
+
+              <Border Grid.Column="1" Background="#111B2F" CornerRadius="14" Padding="14" BorderBrush="#243654" BorderThickness="1">
+                <StackPanel Spacing="12">
+                  <TextBlock Text="{Binding OverviewTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                  <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding CameraReadyLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding CameraReadyText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding CaptureFpsLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding CaptureFpsText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding ProcessingLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding ProcessingText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="1" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding RecordingLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding RecordingText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="2" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding HasTargetLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding HasTargetText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="2" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding DetectionModeLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding DetectionModeText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="3" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding SpeedLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding SpeedText}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="3" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding SmoothedSpeedLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding SmoothedSpeedText}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="4" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding PresenceScoreLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding PresenceText}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="4" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding ObservationQualityLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding ObservationQualityText}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="5" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding BackgroundStabilityLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding BackgroundStabilityText}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="5" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding SceneComplexityLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding SceneComplexityText}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                  </Grid>
+
+                  <Border Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                      <TextBlock Text="{Binding TelemetryTitleText}" FontSize="18" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                        <TextBlock Text="{Binding FrameIdLabelText}" Foreground="#9FB0C9" />
+                        <TextBlock Grid.Column="1" Text="{Binding FrameIdText}" Foreground="#F8FAFC" />
+                        <TextBlock Grid.Row="1" Text="{Binding ZoneALabelText}" Foreground="#9FB0C9" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ZoneAText}" Foreground="#F8FAFC" />
+                        <TextBlock Grid.Row="2" Text="{Binding ZoneBLabelText}" Foreground="#9FB0C9" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ZoneBText}" Foreground="#F8FAFC" />
+                        <TextBlock Grid.Row="3" Text="{Binding BBoxLabelText}" Foreground="#9FB0C9" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding BBoxText}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                        <TextBlock Grid.Row="4" Text="{Binding CentroidLabelText}" Foreground="#9FB0C9" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding CentroidText}" Foreground="#F8FAFC" />
+                      </Grid>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="{Binding MetricsTabText}">
+          <ScrollViewer Margin="8" VerticalScrollBarVisibility="Auto">
+            <Grid RowDefinitions="Auto,*" RowSpacing="12">
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding CurrentSessionTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                      <TextBlock Text="{Binding SessionStartedLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Column="1" Text="{Binding SessionStartedText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="1" Text="{Binding SessionEventsLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SessionEventsText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="2" Text="{Binding AverageProcessingLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding AverageProcessingText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="3" Text="{Binding AveragePresenceLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding AveragePresenceText}" Foreground="#F8FAFC" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding LatestSuccessfulTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                      <TextBlock Text="{Binding LastSavedEventLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Column="1" Text="{Binding LastSavedEventText}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                      <TextBlock Grid.Row="1" Text="{Binding LastSuccessModeLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LastSuccessModeText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="2" Text="{Binding LastSuccessPresenceLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding LastSuccessPresenceText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="3" Text="{Binding LastSuccessSpeedLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding LastSuccessSpeedText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="4" Text="{Binding LastSuccessProcessingLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding LastSuccessProcessingText}" Foreground="#F8FAFC" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <Grid Grid.Row="1" ColumnDefinitions="1.05*,1.35*" ColumnSpacing="12">
+                <Border Background="#111B2F" CornerRadius="14" Padding="14" BorderBrush="#243654" BorderThickness="1">
+                  <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <TextBlock Text="{Binding EventArchiveTitleText}" FontSize="18" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                    <Border Grid.Row="1" Background="#0F1727" CornerRadius="12" Padding="4" BorderBrush="#243654" BorderThickness="1" MinHeight="420">
+                      <ListBox ItemsSource="{Binding EventArchive}" SelectedItem="{Binding SelectedEvent}">
+                        <ListBox.ItemTemplate>
+                          <DataTemplate x:DataType="model:EventRecord">
+                            <Border Padding="10" Margin="6" Background="#10192B" BorderBrush="#243654" BorderThickness="1" CornerRadius="10">
+                              <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding DisplayTitle}" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                                <TextBlock Text="{Binding Summary}" Foreground="#B8C7DD" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Label}" Foreground="#7DD3FC" />
+                              </StackPanel>
+                            </Border>
+                          </DataTemplate>
+                        </ListBox.ItemTemplate>
+                      </ListBox>
+                    </Border>
+                  </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="#111B2F" CornerRadius="14" Padding="14" BorderBrush="#243654" BorderThickness="1">
+                  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
+                    <TextBlock Text="{Binding EventMetricsTitleText}" FontSize="18" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                    <TextBlock Grid.Row="1" Text="{Binding ArchiveEmptyHintText}" Foreground="#9FB0C9" TextWrapping="Wrap" />
+                    <Grid Grid.Row="2" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                      <TextBlock Text="{Binding SelectedEventLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Column="1" Text="{Binding SelectedEventTitleText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="1" Text="{Binding SessionStartedLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedEventDetectedText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="2" Text="{Binding FrameDetectedLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedEventFrameDetectedText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="3" Text="{Binding FrameZoneALabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedEventFrameZoneAText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="4" Text="{Binding FrameZoneBLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedEventFrameZoneBText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="5" Text="{Binding FrameTriggerLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedEventFrameTriggerText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="6" Text="{Binding ObservationQualityLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SelectedEventObservationText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="7" Text="{Binding BackgroundStabilityLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding SelectedEventBackgroundText}" Foreground="#F8FAFC" />
+                    </Grid>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="{Binding ApprovalTabText}">
+          <ScrollViewer Margin="8" VerticalScrollBarVisibility="Auto">
+            <Grid ColumnDefinitions="1.05*,1.15*,1.1*" ColumnSpacing="12" MinHeight="720">
+              <Border Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
+                  <TextBlock Text="{Binding DatasetBrowserTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                  <TextBlock Grid.Row="1" Text="{Binding DatasetBrowserHintText}" Foreground="#9FB0C9" TextWrapping="Wrap" />
+                  <Border Grid.Row="2" Background="#0F1727" CornerRadius="12" Padding="4" BorderBrush="#243654" BorderThickness="1" MinHeight="600">
+                    <ListBox ItemsSource="{Binding EventArchive}" SelectedItem="{Binding SelectedEvent}">
+                      <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="model:EventRecord">
+                          <Border Padding="10" Margin="6" Background="#10192B" BorderBrush="#243654" BorderThickness="1" CornerRadius="10">
+                            <StackPanel Spacing="4">
+                              <DockPanel>
+                                <TextBlock Text="{Binding DisplayTitle}" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Label}" Foreground="#60A5FA" />
+                              </DockPanel>
+                              <TextBlock Text="{Binding Summary}" Foreground="#B8C7DD" TextWrapping="Wrap" />
+                              <TextBlock Text="{Binding MetricsPath}" Foreground="#9FB0C9" FontSize="11" TextWrapping="Wrap" />
+                              <TextBlock Text="{Binding ReviewPath}" Foreground="#7DD3FC" FontSize="11" TextWrapping="Wrap" />
+                            </StackPanel>
+                          </Border>
+                        </DataTemplate>
+                      </ListBox.ItemTemplate>
+                    </ListBox>
+                  </Border>
+                </Grid>
+              </Border>
+
+              <Border Grid.Column="1" Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="10">
+                  <TextBlock Text="{Binding ApprovalTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                  <TextBlock Grid.Row="1" Text="{Binding ApprovalHintText}" Foreground="#9FB0C9" TextWrapping="Wrap" />
+                  <Border Grid.Row="2" Background="#0F1727" CornerRadius="12" Padding="10" BorderBrush="#243654" BorderThickness="1" MinHeight="360">
+                    <Image Source="{Binding EventPreviewBitmap}" Stretch="Uniform" />
+                  </Border>
+                  <Border Grid.Row="3" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                      <TextBlock Text="{Binding SelectedEventLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Column="1" Text="{Binding SelectedEventTitleText}" Foreground="#F8FAFC" />
+                      <TextBlock Grid.Row="1" Text="{Binding MetricsFileButtonText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedEventMetricsPathText}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                      <TextBlock Grid.Row="2" Text="{Binding ReviewFileLabelText}" Foreground="#9FB0C9" />
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedEventReviewPathText}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                    </Grid>
+                  </Border>
+                  <WrapPanel Grid.Row="4" Margin="0,6,0,0" ItemHeight="42" ItemWidth="170">
+                    <Button Content="{Binding OpenPreviewButtonText}" Command="{Binding OpenPreviewCommand}" Margin="0,0,10,10" />
+                    <Button Content="{Binding RawVideoButtonText}" Command="{Binding OpenRawVideoCommand}" Margin="0,0,10,10" />
+                    <Button Content="{Binding AnnotatedVideoButtonText}" Command="{Binding OpenAnnotatedVideoCommand}" Margin="0,0,10,10" />
+                    <Button Content="{Binding OpenFolderButtonText}" Command="{Binding OpenSelectedFolderCommand}" Margin="0,0,10,10" />
+                    <Button Content="{Binding MetricsFileButtonText}" Command="{Binding OpenSelectedMetricsCommand}" Margin="0,0,10,10" />
+                    <Button Content="{Binding OpenReviewFileButtonText}" Command="{Binding OpenSelectedReviewCommand}" Margin="0,0,10,10" />
+                  </WrapPanel>
+                </Grid>
+              </Border>
+
+              <Border Grid.Column="2" Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                  <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                      <Border Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <StackPanel Spacing="4"><TextBlock Text="{Binding AiConfidenceLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding AiConfidenceText}" FontSize="24" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel>
+                      </Border>
+                      <Border Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <StackPanel Spacing="4"><TextBlock Text="{Binding AiRecommendationLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding AiRecommendationText}" FontWeight="SemiBold" Foreground="#F8FAFC" TextWrapping="Wrap" /></StackPanel>
+                      </Border>
+                      <Border Grid.Row="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <StackPanel Spacing="4"><TextBlock Text="{Binding CurrentModelLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding CurrentModelText}" Foreground="#F8FAFC" TextWrapping="Wrap" /></StackPanel>
+                      </Border>
+                      <Border Grid.Row="1" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <StackPanel Spacing="4"><TextBlock Text="{Binding AiStatusLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding AiStatusText}" Foreground="#F8FAFC" TextWrapping="Wrap" /></StackPanel>
+                      </Border>
+                      <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                          <TextBlock Text="{Binding OperatorLabelText}" Foreground="#9FB0C9" />
+                          <ComboBox Grid.Column="1" ItemsSource="{Binding ReviewOptions}" SelectedItem="{Binding SelectedEventLabel}" Width="180" />
+                          <TextBlock Grid.Row="1" Text="{Binding OperatorNotesText}" Foreground="#9FB0C9" VerticalAlignment="Top" />
+                          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding SelectedEventNotes}" AcceptsReturn="True" Height="160" TextWrapping="Wrap" Background="#111B2F" Foreground="#F8FAFC" BorderBrush="#243654" />
+                          <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,4,0,0" ItemHeight="42" ItemWidth="150">
+                            <Button Content="{Binding ApproveEventButtonText}" Command="{Binding ApproveEventCommand}" Margin="0,0,10,10" />
+                            <Button Content="{Binding RejectEventButtonText}" Command="{Binding RejectEventCommand}" Margin="0,0,10,10" />
+                            <Button Content="{Binding MarkUncertainButtonText}" Command="{Binding MarkUncertainCommand}" Margin="0,0,10,10" />
+                            <Button Content="{Binding SaveReviewButtonText}" Command="{Binding SaveReviewCommand}" Margin="0,0,10,10" />
+                          </WrapPanel>
+                        </Grid>
+                      </Border>
+                      <Border Grid.Row="3" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <StackPanel Spacing="4"><TextBlock Text="{Binding ApprovedLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding ApprovedCountText}" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel>
+                      </Border>
+                      <Border Grid.Row="3" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                          <StackPanel Spacing="4"><TextBlock Text="{Binding RejectedLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding RejectedCountText}" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel>
+                          <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="{Binding UncertainLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding UncertainCountText}" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel>
+                        </Grid>
+                      </Border>
+                    </Grid>
+                  </StackPanel>
+                </ScrollViewer>
+              </Border>
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="{Binding SettingsTabText}">
+          <ScrollViewer Margin="8" VerticalScrollBarVisibility="Auto">
+            <Grid ColumnDefinitions="1.2*,1*" ColumnSpacing="12">
+              <Border Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                <StackPanel Spacing="12">
+                  <TextBlock Text="{Binding SettingsTitleText}" FontSize="20" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                  <TextBlock Text="{Binding SettingsHintText}" Foreground="#9FB0C9" TextWrapping="Wrap" />
+                  <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                    <TextBlock Text="{Binding LanguageLabelText}" Foreground="#9FB0C9" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage}" Width="180" />
+                    <TextBlock Grid.Row="1" Text="{Binding ThemeLabelText}" Foreground="#9FB0C9" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ThemeValueText}" Foreground="#F8FAFC" />
+                    <TextBlock Grid.Row="2" Text="{Binding OutputFolderLabelText}" Foreground="#9FB0C9" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding OutputFolderPath}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="3" Text="{Binding ProgressFileLabelText}" Foreground="#9FB0C9" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ProgressFilePath}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="4" Text="{Binding ModelPackageLabelText}" Foreground="#9FB0C9" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ModelPackagePath}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="5" Text="{Binding ModelImportLabelText}" Foreground="#9FB0C9" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding ModelImportText}" Foreground="#F8FAFC" TextWrapping="Wrap" />
+                  </Grid>
+
+                  <TextBlock Text="{Binding ProgressNotesLabelText}" FontSize="16" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,8,0,0" />
+                  <TextBox Text="{Binding ProgressNotesText}" AcceptsReturn="True" Height="180" TextWrapping="Wrap" Background="#0F1727" Foreground="#F8FAFC" BorderBrush="#243654" />
+                </StackPanel>
+              </Border>
+
+              <Border Grid.Column="1" Background="#111B2F" CornerRadius="14" Padding="16" BorderBrush="#243654" BorderThickness="1">
+                <StackPanel Spacing="12">
+                  <TextBlock Text="{Binding PassiveAiTitleText}" FontSize="18" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                  <Border Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1">
+                    <TextBlock Text="{Binding AiStatusText}" Foreground="#D7E3F3" TextWrapping="Wrap" />
+                  </Border>
+                  <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding TrainingCyclesLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding TrainingCyclesText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding ReviewedEventsLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding ReviewedEventsText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding ArchivedEventsLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding ArchivedEventsText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                    <Border Grid.Row="1" Grid.Column="1" Background="#0F1727" CornerRadius="12" Padding="12" BorderBrush="#243654" BorderThickness="1"><StackPanel Spacing="4"><TextBlock Text="{Binding AverageConfidenceLabelText}" Foreground="#9FB0C9" /><TextBlock Text="{Binding AverageConfidenceHistoryText}" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" /></StackPanel></Border>
+                  </Grid>
+                  <Button Content="{Binding SaveProgressButtonText}" Command="{Binding SaveProgressCommand}" Height="42" />
+                  <Button Content="{Binding LoadProgressButtonText}" Command="{Binding LoadProgressCommand}" Height="42" />
+                  <Button Content="{Binding ExportModelButtonText}" Command="{Binding ExportModelCommand}" Height="42" />
+                  <Button Content="{Binding ImportModelButtonText}" Command="{Binding ImportModelCommand}" Height="42" />
+                  <Button Content="{Binding OpenOutputFolderButtonText}" Command="{Binding OpenOutputFolderCommand}" Height="42" />
+                </StackPanel>
+              </Border>
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </Border>
+
+    <Border Grid.Row="2" Margin="0,12,0,0" Background="#0C1220" CornerRadius="18" Padding="14" BorderBrush="#1D2B44" BorderThickness="1" Height="172">
+      <Grid RowDefinitions="Auto,*" RowSpacing="10">
+        <TextBlock Text="{Binding ActivityLogTitleText}" FontSize="18" FontWeight="SemiBold" Foreground="#F8FAFC" />
+        <Border Grid.Row="1" Background="#10192B" BorderBrush="#243654" BorderThickness="1" CornerRadius="12" Padding="4">
+          <ListBox ItemsSource="{Binding EventLog}" Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Border Padding="10" Margin="6" Background="#0F1727" BorderBrush="#1E2D48" BorderThickness="1" CornerRadius="10">
+                  <TextBlock Text="{Binding}" Foreground="#D7E3F3" TextWrapping="Wrap" />
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

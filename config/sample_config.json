@@ -1,0 +1,34 @@
+{
+  "cameraIndex": 0,
+  "captureWidth": 1280,
+  "captureHeight": 720,
+  "procWidth": 640,
+  "procHeight": 360,
+  "roi": {
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360
+  },
+  "zoneA": {
+    "x": 180,
+    "y": 90,
+    "w": 280,
+    "h": 180
+  },
+  "zoneB": {
+    "x": 250,
+    "y": 130,
+    "w": 140,
+    "h": 100
+  },
+  "minArea": 120,
+  "thresholdValue": 200,
+  "blurKernel": 5,
+  "morphKernel": 3,
+  "zoneConfirmFrames": 2,
+  "cooldownMs": 400,
+  "preTriggerFrames": 12,
+  "postTriggerFrames": 6,
+  "outputDir": "captures"
+}
